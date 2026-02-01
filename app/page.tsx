@@ -62,30 +62,30 @@ export default function Home() {
       <Hero />
 
       {/* Quote Section */}
-      <section className="py-16 md:py-24 bg-dark">
+      <section className="py-12 sm:py-16 md:py-24 bg-dark">
         <Container>
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="space-y-6 md:space-y-8">
-              <div className="text-6xl md:text-7xl font-serif text-gold mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="space-y-4 sm:space-y-6 md:space-y-8 order-2 md:order-1">
+              <div className="text-5xl sm:text-6xl md:text-7xl font-serif text-gold mb-2 sm:mb-4">
                 99
               </div>
-              <div className="space-y-4">
-                <p className="text-2xl md:text-3xl lg:text-4xl font-serif text-gold leading-relaxed">
+              <div className="space-y-3 sm:space-y-4">
+                <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-serif text-gold leading-relaxed">
                   Los famosos no preguntan quién hace los cócteles.
                 </p>
-                <p className="text-2xl md:text-3xl lg:text-4xl font-serif text-white leading-relaxed">
+                <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-serif text-white leading-relaxed">
                   Solo saben cuando son los correctos.
                 </p>
               </div>
-              <div className="w-24 h-px bg-gold my-6"></div>
-              <p className="text-lg md:text-xl text-white/80 font-sans">
+              <div className="w-16 sm:w-24 h-px bg-gold my-4 sm:my-6"></div>
+              <p className="text-base sm:text-lg md:text-xl text-white/80 font-sans">
                 Cuando la experiencia es correcta, se nota.
               </p>
-              <p className="text-lg md:text-xl text-gold font-sans font-semibold">
+              <p className="text-base sm:text-lg md:text-xl text-gold font-sans font-semibold">
                 Y cuando se nota, se recuerda.
               </p>
             </div>
-            <div>
+            <div className="order-1 md:order-2">
               <FadeCarousel images={carouselImages} />
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function Home() {
       </section>
 
       {/* Why Choose Section */}
-      <section className="py-16 md:py-24 bg-dark-light">
+      <section className="py-12 sm:py-16 md:py-24 bg-dark-light">
         <Container>
           <SectionHeading
             eyebrow="¿POR QUÉ ELEGIRNOS?"
@@ -106,7 +106,7 @@ export default function Home() {
             underline
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
             <FeatureCard
               icon={<Infinity className="w-8 h-8" />}
               title="Experiencia que se nota"
@@ -142,7 +142,7 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="py-16 md:py-24 bg-dark">
+      <section className="py-12 sm:py-16 md:py-24 bg-dark">
         <Container>
           <SectionHeading
             eyebrow="NUESTROS SERVICIOS"
@@ -155,7 +155,7 @@ export default function Home() {
             underline
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
             <ServiceCard
               icon={<GlassWater className="w-10 h-10" />}
               title="Cocktail Show en Vivo"
@@ -182,30 +182,35 @@ export default function Home() {
               title="Cumpleaños y Eventos Sociales"
               description="Desde íntimas reuniones hasta grandes fiestas, llevamos el show donde lo necesitás."
             />
+            <ServiceCard
+              icon={<Crown className="w-10 h-10" />}
+              title="Eventos VIP"
+              description="Servicio premium con atención exclusiva y personalizada para experiencias de alto nivel."
+            />
           </div>
         </Container>
       </section>
 
       {/* Difference Section */}
-      <section className="py-16 md:py-24 bg-dark-light">
+      <section className="py-12 sm:py-16 md:py-24 bg-dark-light">
         <Container>
-          <div className="text-center mb-12 md:mb-16">
-            <div className="text-gold mb-3">
-              <Crown className="w-12 h-12 mx-auto" />
+          <div className="text-center mb-8 sm:mb-12 md:mb-16">
+            <div className="text-gold mb-2 sm:mb-3">
+              <Crown className="w-10 h-10 sm:w-12 sm:h-12 mx-auto" />
             </div>
-            <p className="text-gold text-sm md:text-base uppercase tracking-wider mb-3 font-sans">
+            <p className="text-gold text-xs sm:text-sm md:text-base uppercase tracking-wider mb-2 sm:mb-3 font-sans">
               LA DIFERENCIA
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white mb-2">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif text-white mb-1 sm:mb-2">
               <span className="text-gold">Por Qué Somos el Mejor</span>
             </h2>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif text-white mb-3 sm:mb-4">
               Cocktail Show del País
             </h2>
-            <div className="w-24 h-px bg-gold mx-auto"></div>
+            <div className="w-16 sm:w-24 h-px bg-gold mx-auto"></div>
           </div>
 
-          <div className="max-w-3xl mx-auto space-y-4">
+          <div className="max-w-3xl mx-auto space-y-3 sm:space-y-4">
             {[
               "No llevamos solo una barra, llevamos una experiencia completa",
               "Bartenders profesionales, no improvisados",
@@ -215,10 +220,10 @@ export default function Home() {
             ].map((item, index) => (
               <div
                 key={index}
-                className="bg-dark border border-gold/20 rounded-xl px-6 py-4 flex items-center gap-4 hover:border-gold/60 transition-all duration-300"
+                className="bg-dark border border-gold/20 rounded-lg sm:rounded-xl px-4 sm:px-6 py-3 sm:py-4 flex items-center gap-3 sm:gap-4 hover:border-gold/60 transition-all duration-300"
               >
-                <CheckCircle2 className="w-6 h-6 text-gold flex-shrink-0" />
-                <p className="text-white font-sans text-base md:text-lg">
+                <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-gold flex-shrink-0" />
+                <p className="text-white font-sans text-sm sm:text-base md:text-lg">
                   {item}
                 </p>
               </div>
@@ -227,33 +232,8 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Callout Card Section */}
-      <section className="py-16 md:py-24 bg-dark">
-        <Container>
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="flex justify-center gap-3 mb-6">
-              <Star className="w-5 h-5 text-gold" />
-              <GlassWater className="w-5 h-5 text-gold" />
-              <Sparkles className="w-5 h-5 text-gold" />
-            </div>
-            <div className="bg-dark-light border border-gold/20 rounded-xl p-6 md:p-8 mb-8">
-              <CheckCircle2 className="w-6 h-6 text-gold mx-auto mb-4" />
-              <p className="text-white font-sans text-base md:text-lg mb-2">
-                Eventos que se sienten premium desde el primer trago
-              </p>
-            </div>
-            <p className="text-white font-sans text-lg md:text-xl">
-              Si querés algo común, hay muchas opciones.
-            </p>
-            <p className="text-gold font-serif text-2xl md:text-3xl lg:text-4xl font-semibold">
-              Si querés que tu evento destaque, estás en el lugar correcto.
-            </p>
-          </div>
-        </Container>
-      </section>
-
       {/* Final CTA Section */}
-      <section className="relative py-20 md:py-32 bg-dark overflow-hidden">
+      <section className="relative py-16 sm:py-20 md:py-32 bg-dark overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/assets/sections/maks-styazhkin-HxhbJ7EKbMM-unsplash.jpg"
@@ -261,33 +241,34 @@ export default function Home() {
             fill
             className="object-cover"
             quality={90}
+            sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-radial from-transparent via-dark/80 to-dark/95" />
         </div>
 
         <Container>
-          <div className="relative z-10 text-center space-y-6 md:space-y-8">
-            <div className="text-4xl mb-4">🥂</div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-tight">
+          <div className="relative z-10 text-center space-y-4 sm:space-y-6 md:space-y-8 px-2">
+            <div className="text-3xl sm:text-4xl mb-2 sm:mb-4">🥂</div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif text-white leading-tight">
               Tu evento merece algo más
             </h2>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif text-white leading-tight">
               que
             </h2>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-gold leading-tight font-bold">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif text-gold leading-tight font-bold">
               buenos tragos
             </h2>
 
-            <div className="space-y-3 pt-4">
-              <p className="text-white font-sans text-base md:text-lg">
+            <div className="space-y-2 sm:space-y-3 pt-2 sm:pt-4">
+              <p className="text-white font-sans text-sm sm:text-base md:text-lg">
                 Cotizar no tiene costo ni compromiso.
               </p>
-              <p className="text-white font-sans text-base md:text-lg">
+              <p className="text-white font-sans text-sm sm:text-base md:text-lg">
                 La experiencia, <span className="text-gold">sí marca la diferencia</span>.
               </p>
             </div>
 
-            <div className="pt-6">
+            <div className="pt-4 sm:pt-6">
               <WhatsAppButton text="Cotizá tu evento GRATIS por WhatsApp" size="lg" />
             </div>
 
@@ -295,9 +276,9 @@ export default function Home() {
               href="https://wa.me/message/MIHP5JIZMKGWK1"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 text-white font-sans pt-4 hover:text-gold transition-colors duration-300"
+              className="flex items-center justify-center gap-2 text-white font-sans text-sm sm:text-base pt-3 sm:pt-4 hover:text-gold transition-colors duration-300"
             >
-              <MessageCircle className="w-5 h-5 text-gold" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-gold" aria-hidden="true" />
               <span>WhatsApp: 8322-3475</span>
             </Link>
           </div>

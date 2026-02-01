@@ -31,7 +31,7 @@ export default function FadeCarousel({
   if (images.length === 0) return null;
 
   return (
-    <div className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] rounded-2xl overflow-hidden">
+    <div className="relative w-full h-[280px] sm:h-[350px] md:h-[450px] lg:h-[550px] rounded-xl sm:rounded-2xl overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentIndex}
@@ -47,13 +47,14 @@ export default function FadeCarousel({
             fill
             className="object-cover"
             quality={90}
+            sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 50vw"
           />
         </motion.div>
       </AnimatePresence>
 
       {/* Dots indicator */}
       {images.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
+        <div className="absolute bottom-3 sm:bottom-4 left-1/2 transform -translate-x-1/2 flex gap-1.5 sm:gap-2 z-10">
           {images.map((_, index) => (
             <button
               key={index}
@@ -62,7 +63,7 @@ export default function FadeCarousel({
                 w-2 h-2 rounded-full transition-all duration-300
                 ${
                   index === currentIndex
-                    ? "bg-gold w-8"
+                    ? "bg-gold w-6 sm:w-8"
                     : "bg-white/40 hover:bg-white/60"
                 }
               `}

@@ -57,17 +57,17 @@ export default function Hero() {
       <HeroBackground imageSrc={content.image} alt={content.headline} />
 
       <div className="relative z-10 w-full">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-20 sm:pb-32">
           {/* Brand Name */}
-          <div className="text-center mb-8">
-            <p className="text-white text-sm md:text-base font-sans flex items-center justify-center gap-2">
+          <div className="text-center mb-6 sm:mb-8">
+            <p className="text-white text-xs sm:text-sm md:text-base font-sans flex items-center justify-center gap-2">
               <span>🥂</span>
               <span className="uppercase tracking-wider">COCKTAILS SHOW CR</span>
             </p>
           </div>
 
           {/* Content */}
-          <div className="text-center space-y-6 md:space-y-8">
+          <div className="text-center space-y-4 sm:space-y-6 md:space-y-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeMode}
@@ -75,30 +75,30 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5 }}
-                className="space-y-6"
+                className="space-y-4 sm:space-y-6"
               >
-                <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif text-white leading-tight">
+                <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif text-white leading-tight px-2">
                   {content.headline}
                 </h1>
-                <p className="text-lg md:text-xl lg:text-2xl text-white/90 font-sans max-w-3xl mx-auto">
+                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-white/90 font-sans max-w-3xl mx-auto px-2">
                   {content.subheadline}
                 </p>
               </motion.div>
             </AnimatePresence>
 
             {/* CTA Button */}
-            <div className="pt-4">
+            <div className="pt-2 sm:pt-4 px-2">
               <WhatsAppButton text={content.cta} size="lg" />
             </div>
 
             {/* Trust Row */}
-            <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6 pt-8">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6 pt-6 sm:pt-8">
               {trustItems.map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={index}
-                    className="flex items-center gap-2 text-white/80 text-sm md:text-base"
+                    className="flex items-center gap-2 text-white/80 text-xs sm:text-sm md:text-base"
                   >
                     <Icon className="w-4 h-4 md:w-5 md:h-5 text-gold" aria-hidden="true" />
                     <span>{item.text}</span>

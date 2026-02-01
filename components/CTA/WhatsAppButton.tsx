@@ -17,9 +17,9 @@ export default function WhatsAppButton({
   message = "Hola! quiero cotizar un evento!",
 }: WhatsAppButtonProps) {
   const sizeClasses = {
-    sm: "px-4 py-2 text-sm",
-    md: "px-6 py-3 text-base",
-    lg: "px-8 py-4 text-lg",
+    sm: "px-3 sm:px-4 py-2 text-xs sm:text-sm",
+    md: "px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base",
+    lg: "px-4 sm:px-6 md:px-8 py-3 sm:py-4 text-sm sm:text-base md:text-lg",
   };
 
   // Use the exact WhatsApp Business API link
