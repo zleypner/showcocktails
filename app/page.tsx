@@ -8,6 +8,8 @@ import FeatureCard from "@/components/Cards/FeatureCard";
 import ServiceCard from "@/components/Cards/ServiceCard";
 import WhatsAppButton from "@/components/CTA/WhatsAppButton";
 import Footer from "@/components/Footer/Footer";
+import LazyGalleryItem from "@/components/Gallery/LazyGalleryItem";
+import LazyBackgroundImage from "@/components/LazyBackgroundImage";
 import {
   Infinity,
   Users,
@@ -22,9 +24,7 @@ import {
   Cake,
   MessageCircle,
   Crown,
-  Star,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 // Quote Section Images
@@ -53,6 +53,92 @@ const carouselImages = [
     src: "/assets/sections/olena-bohovyk-JjGLEN7T8xI-unsplash.jpg",
     alt: "Celebración premium con coctelería profesional",
   },
+  {
+    src: "/assets/sections/ambitious-studio-rick-barrett-UyF3Tal_KXw-unsplash.jpg",
+    alt: "Cóctel artesanal preparado con maestría",
+  },
+  {
+    src: "/assets/sections/ash-edmonds-fsI-_MRsic0-unsplash.jpg",
+    alt: "Momento especial con coctelería de autor",
+  },
+  {
+    src: "/assets/sections/brooke-lark-t7wg7BJU2-s-unsplash.jpg",
+    alt: "Bebidas elegantes para tu evento",
+  },
+];
+
+// Service Section Images
+const serviceImages = {
+  cocktailShow: "/assets/sections/aleksey-cherenkevich-lYI7h0UM18A-unsplash.jpg",
+  corporate: "/assets/sections/helena-lopes-N5EpMRLrzvg-unsplash.jpg",
+  weddings: "/assets/sections/frames-for-your-heart-YKZ4PRqWE4w-unsplash.jpg",
+  brandActivation: "/assets/sections/igor-stepanov-rNKKUsIJNd4-unsplash.jpg",
+  birthdays: "/assets/sections/no-revisions-gA81ZTsql68-unsplash.jpg",
+  vip: "/assets/sections/svitlana-vexxZA_JNso-unsplash.jpg",
+};
+
+// Gallery Images
+const galleryImages: Array<{ src: string; alt: string; size: "small" | "medium" | "large" }> = [
+  {
+    src: "/assets/sections/anima-visual-KNejiz13lCs-unsplash.jpg",
+    alt: "Cóctel artesanal premium",
+    size: "large",
+  },
+  {
+    src: "/assets/sections/ash-edmonds-96EOKC5d200-unsplash.jpg",
+    alt: "Experiencia de coctelería",
+    size: "small",
+  },
+  {
+    src: "/assets/sections/chas-turansky-93SyHCNujyU-unsplash.jpg",
+    alt: "Cóctel clásico elegante",
+    size: "small",
+  },
+  {
+    src: "/assets/sections/createasea-bRWccOdrF44-unsplash.jpg",
+    alt: "Bebida refrescante",
+    size: "medium",
+  },
+  {
+    src: "/assets/sections/dogu-tuncer-CyvVuIJ8YBI-unsplash.jpg",
+    alt: "Cóctel de autor",
+    size: "medium",
+  },
+  {
+    src: "/assets/sections/kim-daniels-0eNtGDz8Ols-unsplash.jpg",
+    alt: "Momento de brindis",
+    size: "large",
+  },
+  {
+    src: "/assets/sections/m-s-meeuwesen-QYWYnzvPTAQ-unsplash.jpg",
+    alt: "Presentación de bebidas",
+    size: "small",
+  },
+  {
+    src: "/assets/sections/sam-hojati-pb7oJwtNVU4-unsplash.jpg",
+    alt: "Cóctel tropical",
+    size: "small",
+  },
+  {
+    src: "/assets/sections/sara-cervera-F7HkGy4U0fo-unsplash.jpg",
+    alt: "Bebida elegante",
+    size: "medium",
+  },
+  {
+    src: "/assets/sections/natalia-marcelewicz-xXNXu1TdSUU-unsplash.jpg",
+    alt: "Evento de coctelería",
+    size: "medium",
+  },
+  {
+    src: "/assets/sections/frames-for-your-heart-shHq4kGdAaU-unsplash.jpg",
+    alt: "Celebración premium",
+    size: "large",
+  },
+  {
+    src: "/assets/sections/alessio-zaccaria-zt0p3BYtDfM-unsplash.jpg",
+    alt: "Cóctel sofisticado",
+    size: "small",
+  },
 ];
 
 export default function Home() {
@@ -66,11 +152,8 @@ export default function Home() {
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="space-y-4 sm:space-y-6 md:space-y-8 order-2 md:order-1">
-              <div className="text-5xl sm:text-6xl md:text-7xl font-serif text-gold mb-2 sm:mb-4">
-                99
-              </div>
               <div className="space-y-3 sm:space-y-4">
-                <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-serif text-gold leading-relaxed">
+                <p className="text-4xl sm:text-5xl md:text-6xl font-serif text-gold leading-tight italic">
                   Los famosos no preguntan quién hace los cócteles.
                 </p>
                 <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-serif text-white leading-relaxed">
@@ -160,32 +243,38 @@ export default function Home() {
               icon={<GlassWater className="w-10 h-10" />}
               title="Cocktail Show en Vivo"
               description="Espectáculo de coctelería profesional que cautiva a tus invitados."
+              imageSrc={serviceImages.cocktailShow}
             />
             <ServiceCard
               icon={<Building2 className="w-10 h-10" />}
               title="Eventos Corporativos"
               description="Experiencias premium para lanzamientos, conferencias y celebraciones empresariales."
               highlighted
+              imageSrc={serviceImages.corporate}
             />
             <ServiceCard
               icon={<PartyPopper className="w-10 h-10" />}
               title="Bodas y Celebraciones"
               description="Hacemos de tu día especial una experiencia inolvidable."
+              imageSrc={serviceImages.weddings}
             />
             <ServiceCard
               icon={<Sparkles className="w-10 h-10" />}
               title="Activaciones de Marca"
               description="Coctelería personalizada que potencia tu presencia y eleva la experiencia de tu marca."
+              imageSrc={serviceImages.brandActivation}
             />
             <ServiceCard
               icon={<Cake className="w-10 h-10" />}
               title="Cumpleaños y Eventos Sociales"
               description="Desde íntimas reuniones hasta grandes fiestas, llevamos el show donde lo necesitás."
+              imageSrc={serviceImages.birthdays}
             />
             <ServiceCard
               icon={<Crown className="w-10 h-10" />}
               title="Eventos VIP"
               description="Servicio premium con atención exclusiva y personalizada para experiencias de alto nivel."
+              imageSrc={serviceImages.vip}
             />
           </div>
         </Container>
@@ -232,19 +321,41 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* Gallery Section */}
+      <section className="py-12 sm:py-16 md:py-24 bg-dark">
+        <Container>
+          <SectionHeading
+            eyebrow="NUESTRA GALERÍA"
+            title={
+              <>
+                Momentos Que <span className="text-gold">Inspiran</span>
+              </>
+            }
+            subtitle="Cada evento es una historia. Cada cóctel, una obra de arte."
+            underline
+          />
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
+            {galleryImages.map((image, index) => (
+              <LazyGalleryItem
+                key={index}
+                src={image.src}
+                alt={image.alt}
+                size={image.size}
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Final CTA Section */}
       <section className="relative py-16 sm:py-20 md:py-32 bg-dark overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/assets/sections/maks-styazhkin-HxhbJ7EKbMM-unsplash.jpg"
-            alt="Champagne tower at premium event"
-            fill
-            className="object-cover"
-            quality={90}
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-radial from-transparent via-dark/80 to-dark/95" />
-        </div>
+        <LazyBackgroundImage
+          src="/assets/sections/maks-styazhkin-HxhbJ7EKbMM-unsplash.jpg"
+          alt="Champagne tower at premium event"
+          overlayClassName="bg-gradient-radial from-transparent via-dark/80 to-dark/95"
+          quality={85}
+        />
 
         <Container>
           <div className="relative z-10 text-center space-y-4 sm:space-y-6 md:space-y-8 px-2">

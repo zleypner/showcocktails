@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -28,6 +28,18 @@ export default function FadeCarousel({
     return () => clearInterval(timer);
   }, [images.length, interval]);
 
+  // Calculate which images to render: current and next only
+  const imagesToRender = useMemo(() => {
+    if (images.length === 0) return [];
+    if (images.length === 1) return [{ ...images[0], index: 0, isNext: false }];
+
+    const nextIndex = (currentIndex + 1) % images.length;
+    return [
+      { ...images[currentIndex], index: currentIndex, isNext: false },
+      { ...images[nextIndex], index: nextIndex, isNext: true },
+    ];
+  }, [images, currentIndex]);
+
   if (images.length === 0) return null;
 
   return (
@@ -46,11 +58,27 @@ export default function FadeCarousel({
             alt={images[currentIndex].alt}
             fill
             className="object-cover"
-            quality={90}
+            quality={80}
             sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 50vw"
+            loading="lazy"
           />
         </motion.div>
       </AnimatePresence>
+
+      {/* Preload next image only - hidden but in DOM for browser preload */}
+      {images.length > 1 && imagesToRender.find(img => img.isNext) && (
+        <div className="absolute inset-0 opacity-0 pointer-events-none" aria-hidden="true">
+          <Image
+            src={imagesToRender.find(img => img.isNext)!.src}
+            alt=""
+            fill
+            className="object-cover"
+            quality={80}
+            sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 50vw"
+            loading="lazy"
+          />
+        </div>
+      )}
 
       {/* Dots indicator */}
       {images.length > 1 && (
